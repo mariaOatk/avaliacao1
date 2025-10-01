@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        double[] notasAnuais = new double[8];
+
+        System.out.println("Digite as 8 notas anuais do aluno:");
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i + 1) + ": ");
+            notasAnuais[i] = entrada.nextDouble();
+        }
+        entrada.close();
+
+        double[] mediasBimestrais = new double[4];
+        for (int i = 0; i < 4; i++) {
+            mediasBimestrais[i] = (notasAnuais[i * 2] + notasAnuais[i * 2 + 1]) / 2;
+        }
+
+        double[] mediasSemestrais = new double[2];
+        mediasSemestrais[0] = (notasAnuais[0] + notasAnuais[1] + notasAnuais[2] + notasAnuais[3]) / 4;
+        mediasSemestrais[1] = (notasAnuais[4] + notasAnuais[5] + notasAnuais[6] + notasAnuais[7]) / 4;
+
+        double somaNotas = 0;
+        for (double nota : notasAnuais) {
+            somaNotas += nota;
+        }
+        double mediaFinal = somaNotas / 8;
+
+        System.out.println("\n--- Resultados ---");
+        for (int i = 0; i < 4; i++) {
+            System.out.printf("Média Bimestral %d: %.2f%n", (i + 1), mediasBimestrais[i]);
+        }
+        for (int i = 0; i < 2; i++) {
+            System.out.printf("Média Semestral %d: %.2f%n", (i + 1), mediasSemestrais[i]);
+        }
+        System.out.printf("Média Final: %.2f%n", mediaFinal);
+    }
+}
